@@ -1,3 +1,6 @@
+
+'use client';
+
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Gem, Users, Radar, MessageSquare, BookOpen } from 'lucide-react';
@@ -45,7 +48,12 @@ export default function GTMAudienceTile() {
 
       {/* Center Content: Core Product */}
       <div className="absolute inset-0 p-12 flex flex-col items-center justify-center z-20">
-        <div className="relative group cursor-pointer" onClick={() => console.log('Core Product clicked')}>
+        <motion.div 
+          className="relative group cursor-pointer" 
+          onClick={() => console.log('Core Product clicked')}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+        >
           {/* Pulsing Core Glow */}
           <div className="absolute inset-0 rounded-full scale-150 blur-2xl transition-all duration-700 group-hover:bg-opacity-30" style={{ backgroundColor: `${colors.gold}33` }}></div>
           
@@ -57,7 +65,7 @@ export default function GTMAudienceTile() {
             <div className="font-[Poppins] text-2xl font-extrabold text-white leading-tight">VALUE</div>
             <div className="w-8 h-1 mt-3 rounded-full" style={{ backgroundColor: `${colors.gold}66` }}></div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Floating Card: Audience (Top Left) */}
@@ -66,10 +74,12 @@ export default function GTMAudienceTile() {
         animate={{ y: [0, -10, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0 }}
       >
-        <div 
+        <motion.div 
           onClick={() => console.log('Audience card clicked')}
-          className={`${glassClass} p-4 rounded-2xl w-44 border-l-4 flex flex-col gap-2 cursor-pointer hover:bg-white/10 transition-colors`} 
+          className={`${glassClass} p-4 rounded-2xl w-44 border-l-4 flex flex-col gap-2 cursor-pointer transition-colors`} 
           style={{ borderLeftColor: colors.coral }}
+          whileHover={{ scale: 1.05, backgroundColor: "rgba(255, 255, 255, 0.1)" }}
+          whileTap={{ scale: 0.95 }}
         >
           <div className="flex items-center gap-2">
             <div className="p-1.5 rounded-lg" style={{ backgroundColor: `${colors.coral}33` }}>
@@ -78,8 +88,8 @@ export default function GTMAudienceTile() {
             <span className="font-[Poppins] text-[10px] font-bold uppercase tracking-wider" style={{ color: colors.coral }}>Audience</span>
           </div>
           <h4 className="text-sm font-semibold text-white font-[Inter]">Segment Growth</h4>
-          <p className="text-[10px] text-white/60 leading-relaxed italic font-[Inter]">"Identify key demographics & psychographics"</p>
-        </div>
+          <p className="text-[10px] text-white/60 leading-relaxed italic font-[Inter]">&quot;Identify key demographics & psychographics&quot;</p>
+        </motion.div>
       </motion.div>
 
       {/* Floating Card: Landscape (Bottom Left) */}
@@ -88,10 +98,12 @@ export default function GTMAudienceTile() {
         animate={{ y: [0, -10, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
       >
-        <div 
+        <motion.div 
           onClick={() => console.log('Landscape card clicked')}
-          className={`${glassClass} p-4 rounded-2xl w-40 border-l-4 flex flex-col gap-2 cursor-pointer hover:bg-white/10 transition-colors`} 
+          className={`${glassClass} p-4 rounded-2xl w-40 border-l-4 flex flex-col gap-2 cursor-pointer transition-colors`} 
           style={{ borderLeftColor: colors.rose }}
+          whileHover={{ scale: 1.05, backgroundColor: "rgba(255, 255, 255, 0.1)" }}
+          whileTap={{ scale: 0.95 }}
         >
           <div className="flex items-center gap-2">
             <div className="p-1.5 rounded-lg" style={{ backgroundColor: `${colors.rose}33` }}>
@@ -105,7 +117,7 @@ export default function GTMAudienceTile() {
               <div className="h-full w-2/3" style={{ backgroundColor: colors.rose }}></div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </motion.div>
 
       {/* Floating Card: Messaging (Top Right) */}
@@ -114,10 +126,12 @@ export default function GTMAudienceTile() {
         animate={{ y: [0, -10, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
       >
-        <div 
+        <motion.div 
           onClick={() => console.log('Messaging card clicked')}
-          className={`${glassClass} p-4 rounded-2xl w-48 border-l-4 flex flex-col gap-2 cursor-pointer hover:bg-white/10 transition-colors`} 
+          className={`${glassClass} p-4 rounded-2xl w-48 border-l-4 flex flex-col gap-2 cursor-pointer transition-colors`} 
           style={{ borderLeftColor: colors.lavender }}
+          whileHover={{ scale: 1.05, backgroundColor: "rgba(255, 255, 255, 0.1)" }}
+          whileTap={{ scale: 0.95 }}
         >
           <div className="flex items-center gap-2">
             <div className="p-1.5 rounded-lg" style={{ backgroundColor: `${colors.lavender}33` }}>
@@ -127,7 +141,7 @@ export default function GTMAudienceTile() {
           </div>
           <h4 className="text-sm font-semibold text-white font-[Inter]">Value Prop Sync</h4>
           <p className="text-[10px] text-white/70 font-[Inter]">Strategic alignment of messaging across all touchpoints.</p>
-        </div>
+        </motion.div>
       </motion.div>
 
       {/* Floating Card: Narrative (Bottom Right) */}
@@ -136,9 +150,11 @@ export default function GTMAudienceTile() {
         animate={{ y: [0, -10, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2.2 }}
       >
-        <div 
+        <motion.div 
           onClick={() => console.log('Narrative card clicked')}
-          className={`${glassClass} p-4 rounded-2xl w-44 border-l-4 flex flex-col gap-2 border-white/30 cursor-pointer hover:bg-white/10 transition-colors`}
+          className={`${glassClass} p-4 rounded-2xl w-44 border-l-4 flex flex-col gap-2 border-white/30 cursor-pointer transition-colors`}
+          whileHover={{ scale: 1.05, backgroundColor: "rgba(255, 255, 255, 0.1)" }}
+          whileTap={{ scale: 0.95 }}
         >
           <div className="flex items-center gap-2">
             <div className="p-1.5 bg-white/10 rounded-lg">
@@ -150,7 +166,7 @@ export default function GTMAudienceTile() {
           <div className="flex items-center gap-1">
             <span className="text-[10px] font-bold font-[Inter]" style={{ color: colors.gold }}>Market Potential: High</span>
           </div>
-        </div>
+        </motion.div>
       </motion.div>
 
       {/* Header Text */}
